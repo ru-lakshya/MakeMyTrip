@@ -1,6 +1,7 @@
 from datetime import date, timedelta
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login as django_login, logout as django_logout
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from .models import Booking
 
@@ -887,14 +888,6 @@ def user_logout(request):
 
 # ---------- bookings / my trips ----------
 
-def get_current_or_demo_user(request):
-    # logged in user, or demo user if not logged in
-    if request.user.is_authenticated:
-        return request.user
-    ensure_demo_user()
-    return User.objects.get(username='demo')
-
-
 def seed_sample_bookings_if_empty(user):
     # add two sample bookings for a new user
     if not Booking.objects.filter(user=user).exists():
@@ -925,9 +918,10 @@ def seed_sample_bookings_if_empty(user):
         )
 
 
+@login_required(login_url='login')
 def my_trips(request):
     # list bookings of the user, can filter by type
-    current_user = get_current_or_demo_user(request)
+    current_user = request.user
     seed_sample_bookings_if_empty(current_user)
 
     service_filter = request.GET.get('type', 'all').strip().lower()
@@ -959,9 +953,10 @@ def my_trips(request):
     return render(request, 'travel/my_trips.html', context)
 
 
+@login_required(login_url='login')
 def book_service(request):
     # booking form, saves the booking on submit
-    current_user = get_current_or_demo_user(request)
+    current_user = request.user
     today, tomorrow = get_today_and_tomorrow()
 
     if request.method == 'POST':
@@ -1011,9 +1006,10 @@ def book_service(request):
     return render(request, 'travel/book_service.html', context)
 
 
+@login_required(login_url='login')
 def edit_trip(request, booking_id):
     # edit a booking
-    current_user = get_current_or_demo_user(request)
+    current_user = request.user
     booking = get_object_or_404(Booking, id=booking_id, user=current_user)
 
     if request.method == 'POST':
@@ -1030,9 +1026,10 @@ def edit_trip(request, booking_id):
     return render(request, 'travel/edit_trip.html', {'booking': booking})
 
 
+@login_required(login_url='login')
 def cancel_trip(request, booking_id):
     # cancel or delete a booking
-    current_user = get_current_or_demo_user(request)
+    current_user = request.user
     booking = get_object_or_404(Booking, id=booking_id, user=current_user)
 
     if request.method == 'POST':
