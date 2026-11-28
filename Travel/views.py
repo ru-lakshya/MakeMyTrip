@@ -404,6 +404,216 @@ def filter_and_sort_flights(flights, stops=None, times=None, airlines=None, sort
     return filtered
 
 
+def get_sample_holiday_packages(destination_filter=None, theme_filter=None):
+    # sample holiday packages, can filter by destination and theme
+    packages = [
+        {
+            'id': 1,
+            'title': 'Magical Kashmir Valley with Luxury Houseboat Stay',
+            'destination': 'Kashmir',
+            'duration': '5 Days / 4 Nights',
+            'price': '18,499',
+            'original_price': '24,000',
+            'rating': 4.9,
+            'reviews_count': '1,240',
+            'theme': 'Honeymoon',
+            'inclusions': ['Flights Included', '4-Star Hotels', 'Daily Breakfast & Dinner', 'Dal Lake Shikara', 'Private Cab'],
+            'image': 'travel/images/kashmir.jpg',
+            'is_static_image': True,
+        },
+        {
+            'id': 2,
+            'title': 'Goa Beachfront Escape with Sunset Island Cruise',
+            'destination': 'Goa',
+            'duration': '4 Days / 3 Nights',
+            'price': '12,999',
+            'original_price': '17,500',
+            'rating': 4.8,
+            'reviews_count': '2,150',
+            'theme': 'Beach',
+            'inclusions': ['Beachfront Resort', 'Airport Transfers', 'North & South Goa Tours', 'Water Sports Pass', 'Breakfast'],
+            'image': 'travel/images/goa.jpg',
+            'is_static_image': True,
+        },
+        {
+            'id': 3,
+            'title': 'Scenic Kerala Backwaters & Munnar Tea Plantation',
+            'destination': 'Kerala',
+            'duration': '6 Days / 5 Nights',
+            'price': '21,500',
+            'original_price': '28,000',
+            'rating': 4.9,
+            'reviews_count': '980',
+            'theme': 'Family',
+            'inclusions': ['Deluxe Houseboat Stay', 'Munnar Hill Resort', 'Spice Plantation Tour', 'Private AC Cab', 'All Meals'],
+            'image': 'travel/images/kerala.jpg',
+            'is_static_image': True,
+        },
+        {
+            'id': 4,
+            'title': 'Himachal Snow Adventure & Rohtang Pass Excursion',
+            'destination': 'Manali',
+            'duration': '5 Days / 4 Nights',
+            'price': '15,800',
+            'original_price': '21,000',
+            'rating': 4.7,
+            'reviews_count': '1,410',
+            'theme': 'Mountains',
+            'inclusions': ['Mountain View Resort', 'Solang Valley Tour', 'Rohtang Pass Permit', 'Bonfire Night', 'Daily Meals'],
+            'image': 'travel/images/manali.jpg',
+            'is_static_image': True,
+        },
+        {
+            'id': 5,
+            'title': 'Royal Rajasthan Heritage, Forts & Desert Safari',
+            'destination': 'Rajasthan',
+            'duration': '6 Days / 5 Nights',
+            'price': '24,999',
+            'original_price': '32,000',
+            'rating': 4.8,
+            'reviews_count': '870',
+            'theme': 'Heritage',
+            'inclusions': ['Heritage Haveli Stays', 'Sam Sand Dunes Camp', 'Camel Safari & Folk Dance', 'Fort Entry Passes'],
+            'image': 'https://images.unsplash.com/photo-1599661046289-e31897846e41?w=600&auto=format&fit=crop&q=80',
+            'is_static_image': False,
+        },
+        {
+            'id': 6,
+            'title': 'Andaman Island Paradise with Coral Reef Scuba Diving',
+            'destination': 'Andaman',
+            'duration': '6 Days / 5 Nights',
+            'price': '28,999',
+            'original_price': '36,500',
+            'rating': 4.9,
+            'reviews_count': '1,110',
+            'theme': 'Adventure',
+            'inclusions': ['Radhanagar Beach Resort', 'Havelock Island Cruise Ferry', 'Intro Scuba Session', 'Cellular Jail Light & Sound'],
+            'image': 'https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?w=600&auto=format&fit=crop&q=80',
+            'is_static_image': False,
+        },
+    ]
+
+    # Filter by destination keyword if provided
+    if destination_filter and destination_filter.strip():
+        search_query = destination_filter.strip().lower()
+        packages = [
+            pkg for pkg in packages
+            if search_query in pkg['destination'].lower() or search_query in pkg['title'].lower()
+        ]
+
+    # Filter by theme category if provided
+    if theme_filter and theme_filter.strip() and theme_filter.strip().lower() != 'all':
+        theme_query = theme_filter.strip().lower()
+        packages = [
+            pkg for pkg in packages
+            if theme_query == pkg['theme'].lower()
+        ]
+
+    return packages
+
+
+def get_sample_trains(from_station=None, to_station=None):
+    # sample train data
+    origin = from_station or 'New Delhi (NDLS)'
+    destination = to_station or 'Varanasi Jn (BSB)'
+
+    trains = [
+        {
+            'number': '22436',
+            'name': 'Vande Bharat Express',
+            'from_station': origin,
+            'to_station': destination,
+            'departure_time': '06:00',
+            'arrival_time': '14:00',
+            'duration': '08h 00m',
+            'running_days': [
+                {'code': 'M', 'name': 'Mon', 'active': True},
+                {'code': 'T', 'name': 'Tue', 'active': True},
+                {'code': 'W', 'name': 'Wed', 'active': True},
+                {'code': 'T', 'name': 'Thu', 'active': False},
+                {'code': 'F', 'name': 'Fri', 'active': True},
+                {'code': 'S', 'name': 'Sat', 'active': True},
+                {'code': 'S', 'name': 'Sun', 'active': True},
+            ],
+            'classes': [
+                {'code': 'CC', 'name': 'AC Chair Car', 'price': '₹1,750', 'status': 'AVAILABLE 42', 'status_type': 'available'},
+                {'code': 'EC', 'name': 'Exec Chair Car', 'price': '₹3,300', 'status': 'AVAILABLE 12', 'status_type': 'available'},
+            ],
+        },
+        {
+            'number': '12560',
+            'name': 'Shiv Ganga Superfast Express',
+            'from_station': origin,
+            'to_station': destination,
+            'departure_time': '20:05',
+            'arrival_time': '06:10',
+            'duration': '10h 05m',
+            'running_days': [
+                {'code': 'M', 'name': 'Mon', 'active': True},
+                {'code': 'T', 'name': 'Tue', 'active': True},
+                {'code': 'W', 'name': 'Wed', 'active': True},
+                {'code': 'T', 'name': 'Thu', 'active': True},
+                {'code': 'F', 'name': 'Fri', 'active': True},
+                {'code': 'S', 'name': 'Sat', 'active': True},
+                {'code': 'S', 'name': 'Sun', 'active': True},
+            ],
+            'classes': [
+                {'code': 'SL', 'name': 'Sleeper', 'price': '₹445', 'status': 'RAC 18', 'status_type': 'rac'},
+                {'code': '3A', 'name': 'AC 3 Tier', 'price': '₹1,180', 'status': 'AVAILABLE 28', 'status_type': 'available'},
+                {'code': '2A', 'name': 'AC 2 Tier', 'price': '₹1,690', 'status': 'AVAILABLE 14', 'status_type': 'available'},
+                {'code': '1A', 'name': 'AC 1st Class', 'price': '₹2,850', 'status': 'AVAILABLE 04', 'status_type': 'available'},
+            ],
+        },
+        {
+            'number': '15128',
+            'name': 'Kashi Vishwanath Express',
+            'from_station': origin,
+            'to_station': destination,
+            'departure_time': '11:35',
+            'arrival_time': '04:40',
+            'duration': '17h 05m',
+            'running_days': [
+                {'code': 'M', 'name': 'Mon', 'active': True},
+                {'code': 'T', 'name': 'Tue', 'active': True},
+                {'code': 'W', 'name': 'Wed', 'active': True},
+                {'code': 'T', 'name': 'Thu', 'active': True},
+                {'code': 'F', 'name': 'Fri', 'active': True},
+                {'code': 'S', 'name': 'Sat', 'active': True},
+                {'code': 'S', 'name': 'Sun', 'active': True},
+            ],
+            'classes': [
+                {'code': 'SL', 'name': 'Sleeper', 'price': '₹420', 'status': 'WL 12', 'status_type': 'wl'},
+                {'code': '3A', 'name': 'AC 3 Tier', 'price': '₹1,140', 'status': 'AVAILABLE 08', 'status_type': 'available'},
+                {'code': '2A', 'name': 'AC 2 Tier', 'price': '₹1,630', 'status': 'AVAILABLE 06', 'status_type': 'available'},
+            ],
+        },
+        {
+            'number': '12952',
+            'name': 'Mumbai Tejas Rajdhani Express',
+            'from_station': origin,
+            'to_station': destination,
+            'departure_time': '16:55',
+            'arrival_time': '08:35',
+            'duration': '15h 40m',
+            'running_days': [
+                {'code': 'M', 'name': 'Mon', 'active': True},
+                {'code': 'T', 'name': 'Tue', 'active': True},
+                {'code': 'W', 'name': 'Wed', 'active': True},
+                {'code': 'T', 'name': 'Thu', 'active': True},
+                {'code': 'F', 'name': 'Fri', 'active': True},
+                {'code': 'S', 'name': 'Sat', 'active': True},
+                {'code': 'S', 'name': 'Sun', 'active': True},
+            ],
+            'classes': [
+                {'code': '3A', 'name': 'AC 3 Tier', 'price': '₹2,420', 'status': 'AVAILABLE 64', 'status_type': 'available'},
+                {'code': '2A', 'name': 'AC 2 Tier', 'price': '₹3,410', 'status': 'AVAILABLE 22', 'status_type': 'available'},
+                {'code': '1A', 'name': 'AC 1st Class', 'price': '₹5,120', 'status': 'AVAILABLE 08', 'status_type': 'available'},
+            ],
+        },
+    ]
+    return trains
+
+
 def get_coming_soon_details(service_key, default_title='Service'):
     # details for the coming soon page of each service
     services_data = {
@@ -684,3 +894,97 @@ def flight_results(request):
         'today': get_today_and_tomorrow()[0],
     }
     return render(request, 'travel/flights.html', context)
+
+
+# ---------- holidays and trains ----------
+
+def holidays(request):
+    # holiday packages page
+    today, tomorrow = get_today_and_tomorrow()
+    destination = request.GET.get('destination', '').strip()
+    theme = request.GET.get('theme', '').strip()
+    from_city = request.GET.get('from_city', 'New Delhi').strip()
+    duration = request.GET.get('duration', '').strip()
+    travel_date = request.GET.get('date', today)
+
+    packages = get_sample_holiday_packages(
+        destination_filter=destination,
+        theme_filter=theme,
+    )
+
+    context = {
+        'today': today,
+        'tomorrow': tomorrow,
+        'travel_date': travel_date,
+        'from_city': from_city,
+        'destination': destination,
+        'current_theme': theme,
+        'duration': duration,
+        'packages': packages,
+    }
+    return render(request, 'travel/holidays.html', context)
+
+
+def trains(request):
+    # trains page - search, pnr status and live status
+    today, tomorrow = get_today_and_tomorrow()
+    mode = request.GET.get('mode', 'book')
+    from_station = request.GET.get('from_station', 'New Delhi (NDLS)').strip()
+    to_station = request.GET.get('to_station', 'Varanasi Jn (BSB)').strip()
+    travel_date = request.GET.get('date', today)
+    train_class = request.GET.get('train_class', '').strip()
+    quota = request.GET.get('quota', 'GN').strip()
+
+    # pnr status
+    pnr_query = request.GET.get('pnr', '').strip()
+    pnr_result = None
+    pnr_error = None
+    if pnr_query:
+        mode = 'pnr'
+        if len(pnr_query) == 10 and pnr_query.isdigit():
+            pnr_result = {
+                'pnr': pnr_query,
+                'status': 'CONFIRMED (CNF)',
+                'train': '22436 Vande Bharat Exp',
+                'coach': 'C4',
+                'berth': '24 (Window)',
+            }
+        else:
+            pnr_error = 'Please enter a valid 10-digit IRCTC PNR number.'
+
+    # live train status
+    train_num_query = request.GET.get('train_number', '').strip()
+    live_result = None
+    live_error = None
+    if train_num_query:
+        mode = 'live'
+        live_result = {
+            'number': train_num_query,
+            'status': 'Running On Time',
+            'last_departed': 'Kanpur Central (CNB) at 10:12 AM',
+            'next_halt': 'Prayagraj Jn (PRYJ) · Expected at 12:08 PM (Platform 6)',
+        }
+
+    train_list = get_sample_trains(
+        from_station=from_station,
+        to_station=to_station,
+    )
+
+    context = {
+        'today': today,
+        'tomorrow': tomorrow,
+        'travel_date': travel_date,
+        'from_station': from_station,
+        'to_station': to_station,
+        'train_class': train_class,
+        'quota': quota,
+        'trains': train_list,
+        'mode': mode,
+        'pnr_query': pnr_query,
+        'pnr_result': pnr_result,
+        'pnr_error': pnr_error,
+        'train_num_query': train_num_query,
+        'live_result': live_result,
+        'live_error': live_error,
+    }
+    return render(request, 'travel/trains.html', context)
