@@ -1,0 +1,142 @@
+{% extends 'travel/base.html' %}
+{% load static %}
+
+{% block title %}My Trips | MakeMyTrip{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'travel/css/trips.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="trips-container">
+
+    <!-- PAGE HEADER -->
+    <div class="trips-header">
+        <div>
+            <h1>My Trips &amp; Bookings</h1>
+            <p>View, manage, modify passenger details, or cancel your upcoming and past travel reservations.</p>
+        </div>
+        <div>
+            <a href="{% url 'hotels' %}" class="btn-book-explore">
+                + Book New Stay / Flight
+            </a>
+        </div>
+    </div>
+
+    <!-- FLASH MESSAGES -->
+    {% if booked_success %}
+    <div class="trip-alert success">
+        <span>✓ Booking confirmed successfully! Your trip details are listed below.</span>
+    </div>
+    {% elif updated_success %}
+    <div class="trip-alert success">
+        <span>✓ Trip details have been updated successfully!</span>
+    </div>
+    {% elif cancelled_success %}
+    <div class="trip-alert cancelled">
+        <span>● Booking status updated to Cancelled. Refund processing has been initiated.</span>
+    </div>
+    {% endif %}
+
+    <!-- FILTER TABS -->
+    <div class="trips-tabs">
+        <a href="{% url 'my_trips' %}?type=all" class="trip-tab {% if current_type == 'all' or not current_type %}active{% endif %}">
+            All Trips ({{ all_count }})
+        </a>
+        <a href="{% url 'my_trips' %}?type=flight" class="trip-tab {% if current_type == 'flight' %}active{% endif %}">
+            Flights ({{ flight_count }})
+        </a>
+        <a href="{% url 'my_trips' %}?type=hotel" class="trip-tab {% if current_type == 'hotel' %}active{% endif %}">
+            Hotels ({{ hotel_count }})
+        </a>
+        <a href="{% url 'my_trips' %}?type=holiday" class="trip-tab {% if current_type == 'holiday' %}active{% endif %}">
+            Holidays ({{ holiday_count }})
+        </a>
+        <a href="{% url 'my_trips' %}?type=train" class="trip-tab {% if current_type == 'train' %}active{% endif %}">
+            Trains ({{ train_count }})
+        </a>
+    </div>
+
+    <!-- BOOKINGS STACK -->
+    {% if bookings %}
+    <div class="trips-stack">
+
+        {% for b in bookings %}
+        <article class="trip-card {% if b.status == 'cancelled' %}cancelled{% endif %}">
+
+            <!-- TOP ROW -->
+            <div class="trip-card-top">
+                <div class="trip-service-meta">
+                    <span class="service-type-badge">{{ b.service_type }}</span>
+                    <span class="booking-ref">Ref: #{{ b.booking_reference }}</span>
+                </div>
+                <div>
+                    <span class="status-badge {{ b.status }}">
+                        {{ b.get_status_display }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- BODY -->
+            <div class="trip-card-body">
+                <div class="trip-main-info">
+                    <h3 class="trip-title">{{ b.title }}</h3>
+                    <div class="trip-date-row">
+                        <strong>Travel Date:</strong> {{ b.travel_date|date:"d M Y (D)" }}
+                    </div>
+
+                    <div class="trip-details-grid">
+                        <div><strong>Lead Passenger:</strong> {{ b.passenger_name }}</div>
+                        <div><strong>Phone:</strong> {{ b.passenger_phone|default:"Not specified" }}</div>
+                        <div><strong>Email:</strong> {{ b.passenger_email|default:"Not specified" }}</div>
+                        {% if b.special_request %}
+                        <div><strong>Notes:</strong> {{ b.special_request }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="trip-price-wrap">
+                    <div class="trip-price-label">Total Amount</div>
+                    <div class="trip-price-val">₹{{ b.total_price }}</div>
+                </div>
+            </div>
+
+            <!-- ACTIONS FOOTER -->
+            <div class="trip-card-footer">
+                {% if b.status == 'confirmed' %}
+                <a href="{% url 'edit_trip' b.id %}" class="trip-action-link edit">
+                    Edit Details
+                </a>
+                <a href="{% url 'cancel_trip' b.id %}" class="trip-action-link cancel">
+                    Cancel Booking
+                </a>
+                {% else %}
+                <span style="font-size: 12px; color: var(--trip-muted); margin-right: auto;">
+                    Trip Cancelled on {{ b.created_at|date:"d M Y" }}
+                </span>
+                <a href="{% url 'cancel_trip' b.id %}?action=delete" class="trip-action-link" style="color: #666; font-size: 12px;">
+                    Remove from List
+                </a>
+                {% endif %}
+            </div>
+
+        </article>
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+    <!-- EMPTY STATE -->
+    <div class="trips-empty-box">
+        <h3>No {{ current_type|title }} bookings found</h3>
+        <p>You have no active trips in this category. Start exploring our verified hotels, flights, and trains!</p>
+        <a href="{% url 'hotels' %}" class="btn-book-explore">
+            Explore Hotels &amp; Flights
+        </a>
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

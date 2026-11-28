@@ -1,0 +1,111 @@
+{% extends 'travel/base.html' %}
+{% load static %}
+
+{% block title %}Complete Your Booking | MakeMyTrip{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'travel/css/trips.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="trips-container" style="max-width: 640px;">
+
+    <div style="margin-bottom: 20px;">
+        <a href="{% url 'my_trips' %}" class="trip-action-link" style="display: inline-block;">
+            ← Back
+        </a>
+    </div>
+
+    <div class="form-card">
+
+        <div style="border-bottom: 1px solid #f0f2f5; padding-bottom: 14px; margin-bottom: 20px;">
+            <span class="service-type-badge">{{ service_type }}</span>
+            <h2 style="font-size: 20px; margin: 8px 0 4px; color: var(--trip-dark);">{{ title }}</h2>
+            <div style="font-size: 14px; color: var(--trip-muted);">
+                Estimated Price: <strong style="color: var(--trip-dark);">₹{{ price }}</strong>
+            </div>
+        </div>
+
+        <form method="POST" action="{% url 'book_service' %}">
+            {% csrf_token %}
+
+            <input type="hidden" name="service_type" value="{{ service_type }}">
+            <input type="hidden" name="title" value="{{ title }}">
+            <input type="hidden" name="price" value="{{ price }}">
+
+            <div class="form-group">
+                <label for="travelDate">Travel / Check-in Date</label>
+                <input
+                    type="date"
+                    name="travel_date"
+                    id="travelDate"
+                    class="form-input"
+                    value="{{ travel_date }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="passengerName">Primary Passenger / Guest Name</label>
+                <input
+                    type="text"
+                    name="passenger_name"
+                    id="passengerName"
+                    class="form-input"
+                    placeholder="Enter full name"
+                    value="{{ default_name }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="passengerPhone">Contact Mobile Number</label>
+                <input
+                    type="tel"
+                    name="passenger_phone"
+                    id="passengerPhone"
+                    class="form-input"
+                    placeholder="+91 98765 43210"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="passengerEmail">Contact Email Address</label>
+                <input
+                    type="email"
+                    name="passenger_email"
+                    id="passengerEmail"
+                    class="form-input"
+                    placeholder="name@example.com"
+                    value="{{ default_email }}"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="specialRequest">Special Requests / Preferences (Optional)</label>
+                <textarea
+                    name="special_request"
+                    id="specialRequest"
+                    class="form-textarea"
+                    placeholder="e.g. Window seat, late check-in, ground floor room"
+                ></textarea>
+            </div>
+
+            <div class="form-actions-row">
+                <a href="{% url 'my_trips' %}" class="trip-action-link">
+                    Cancel
+                </a>
+                <button type="submit" class="btn-book-explore" style="border: none; cursor: pointer;">
+                    Confirm &amp; Book Trip (₹{{ price }})
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

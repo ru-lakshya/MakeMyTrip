@@ -1,0 +1,61 @@
+{% extends 'travel/base.html' %}
+{% load static %}
+
+{% block title %}Cancel Booking #{{ booking.booking_reference }} | MakeMyTrip{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'travel/css/trips.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="trips-container" style="max-width: 540px;">
+
+    <div style="margin-bottom: 20px;">
+        <a href="{% url 'my_trips' %}" class="trip-action-link" style="display: inline-block;">
+            ← Back to My Trips
+        </a>
+    </div>
+
+    <div class="form-card" style="border-top: 4px solid var(--trip-red);">
+
+        <h2 style="font-size: 20px; margin: 0 0 10px; color: var(--trip-red);">
+            {% if request.GET.action == 'delete' %}Delete Booking Record{% else %}Cancel Booking{% endif %}
+        </h2>
+
+        <p style="font-size: 14px; color: var(--trip-muted); margin: 0 0 16px; line-height: 1.5;">
+            {% if request.GET.action == 'delete' %}
+            Are you sure you want to permanently delete booking <strong>#{{ booking.booking_reference }}</strong> from your trip history?
+            {% else %}
+            Are you sure you want to cancel your reservation for <strong>{{ booking.title }}</strong>?
+            {% endif %}
+        </p>
+
+        <div style="background: #fafbfc; border: 1px solid var(--trip-border); border-radius: 6px; padding: 12px 16px; margin-bottom: 20px; font-size: 13px;">
+            <div><strong>Booking Ref:</strong> #{{ booking.booking_reference }}</div>
+            <div><strong>Travel Date:</strong> {{ booking.travel_date|date:"d M Y" }}</div>
+            <div><strong>Lead Passenger:</strong> {{ booking.passenger_name }}</div>
+            <div><strong>Refundable Amount:</strong> ₹{{ booking.total_price }}</div>
+        </div>
+
+        <form method="POST" action="{% url 'cancel_trip' booking.id %}">
+            {% csrf_token %}
+            {% if request.GET.action == 'delete' %}
+            <input type="hidden" name="action" value="delete">
+            {% endif %}
+
+            <div class="form-actions-row" style="justify-content: space-between;">
+                <a href="{% url 'my_trips' %}" class="trip-action-link">
+                    Keep Booking
+                </a>
+                <button type="submit" class="trip-action-link cancel" style="border: none; cursor: pointer; padding: 10px 18px; font-size: 14px;">
+                    {% if request.GET.action == 'delete' %}Yes, Delete Record{% else %}Yes, Cancel Reservation{% endif %}
+                </button>
+            </div>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

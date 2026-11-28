@@ -1,0 +1,405 @@
+/* ====================================================
+   MINIMAL MY TRIPS & BOOKING CRUD STYLES
+   ==================================================== */
+
+:root {
+    --trip-primary: #0071c2;
+    --trip-primary-hover: #005999;
+    --trip-dark: #1a1a1a;
+    --trip-muted: #595959;
+    --trip-border: #d0d7de;
+    --trip-bg: #fbfbfb;
+    --trip-card-bg: #ffffff;
+    --trip-green: #008009;
+    --trip-green-bg: #e6f4ea;
+    --trip-red: #c5221f;
+    --trip-red-bg: #fce8e6;
+    --trip-amber: #b06000;
+    --trip-amber-bg: #fef7e0;
+    --trip-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    font-family: var(--trip-font);
+    color: var(--trip-dark);
+}
+
+.trips-container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 30px 20px 60px;
+}
+
+/* Page Header */
+.trips-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--trip-border);
+    padding-bottom: 16px;
+}
+
+.trips-header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--trip-dark);
+    margin: 0 0 4px;
+    letter-spacing: -0.3px;
+}
+
+.trips-header p {
+    font-size: 14px;
+    color: var(--trip-muted);
+    margin: 0;
+}
+
+/* Flash alerts */
+.trip-alert {
+    padding: 12px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.trip-alert.success {
+    background: var(--trip-green-bg);
+    color: var(--trip-green);
+    border: 1px solid #c3e6cb;
+}
+
+.trip-alert.cancelled {
+    background: var(--trip-amber-bg);
+    color: var(--trip-amber);
+    border: 1px solid #ffeeba;
+}
+
+/* Filter Tabs */
+.trips-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.trip-tab {
+    background: #ffffff;
+    border: 1px solid var(--trip-border);
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--trip-dark);
+    text-decoration: none;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+
+.trip-tab:hover {
+    border-color: #8c959f;
+}
+
+.trip-tab.active {
+    background: var(--trip-primary);
+    border-color: var(--trip-primary);
+    color: #ffffff;
+}
+
+/* Trip Cards Stack */
+.trips-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.trip-card {
+    background: var(--trip-card-bg);
+    border: 1px solid var(--trip-border);
+    border-radius: 8px;
+    padding: 22px 24px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.trip-card:hover {
+    border-color: #b0b8c0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.trip-card.cancelled {
+    opacity: 0.78;
+    background: #fafbfc;
+}
+
+/* Card Top Row */
+.trip-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.trip-service-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.service-type-badge {
+    background: #f0f7ff;
+    color: var(--trip-primary);
+    border: 1px solid #c8e1ff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.booking-ref {
+    font-size: 12px;
+    color: var(--trip-muted);
+    font-family: monospace;
+    font-weight: 600;
+}
+
+.status-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.status-badge.confirmed {
+    background: var(--trip-green-bg);
+    color: var(--trip-green);
+    border: 1px solid #b7ebc2;
+}
+
+.status-badge.cancelled {
+    background: var(--trip-red-bg);
+    color: var(--trip-red);
+    border: 1px solid #f5c2c7;
+}
+
+/* Card Content Body */
+.trip-card-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    gap: 20px;
+}
+
+.trip-main-info {
+    flex: 1;
+}
+
+.trip-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--trip-dark);
+    margin: 0 0 8px;
+}
+
+.trip-date-row {
+    font-size: 14px;
+    color: #444d56;
+    margin-bottom: 10px;
+}
+
+.trip-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px 16px;
+    font-size: 13px;
+    color: var(--trip-muted);
+    background: #f8fafc;
+    border: 1px solid #eef2f5;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+.trip-details-grid strong {
+    color: var(--trip-dark);
+}
+
+.trip-price-wrap {
+    text-align: right;
+    min-width: 120px;
+}
+
+.trip-price-label {
+    font-size: 11px;
+    color: var(--trip-muted);
+}
+
+.trip-price-val {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--trip-dark);
+}
+
+/* Card Actions Footer */
+.trip-card-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid #f0f2f5;
+}
+
+.trip-action-link {
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--trip-border);
+    transition: all 0.15s;
+    background: #ffffff;
+    color: var(--trip-dark);
+}
+
+.trip-action-link:hover {
+    background: #f6f8fa;
+    border-color: #8c959f;
+}
+
+.trip-action-link.edit {
+    color: var(--trip-primary);
+    border-color: #c8e1ff;
+    background: #f0f7ff;
+}
+
+.trip-action-link.edit:hover {
+    background: var(--trip-primary);
+    color: #ffffff;
+}
+
+.trip-action-link.cancel {
+    color: var(--trip-red);
+    border-color: #f5c2c7;
+    background: #fff5f5;
+}
+
+.trip-action-link.cancel:hover {
+    background: var(--trip-red);
+    color: #ffffff;
+}
+
+/* Empty State */
+.trips-empty-box {
+    background: #ffffff;
+    border: 1px solid var(--trip-border);
+    border-radius: 8px;
+    padding: 50px 24px;
+    text-align: center;
+}
+
+.trips-empty-box h3 {
+    font-size: 18px;
+    margin: 0 0 6px;
+    color: var(--trip-dark);
+}
+
+.trips-empty-box p {
+    font-size: 14px;
+    color: var(--trip-muted);
+    margin: 0 0 20px;
+}
+
+.btn-book-explore {
+    display: inline-block;
+    background: var(--trip-primary);
+    color: #ffffff;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.15s;
+}
+
+.btn-book-explore:hover {
+    background: var(--trip-primary-hover);
+}
+
+/* Forms (Book, Edit, Cancel) */
+.form-card {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid var(--trip-border);
+    border-radius: 8px;
+    padding: 28px 32px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #444d56;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.form-input,
+.form-textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--trip-dark);
+    background: #ffffff;
+    border: 1px solid var(--trip-border);
+    border-radius: 6px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.15s;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+    border-color: var(--trip-primary);
+    box-shadow: 0 0 0 3px rgba(0, 113, 194, 0.12);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+.form-actions-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #f0f2f5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .trip-card-body {
+        flex-direction: column;
+    }
+    .trip-price-wrap {
+        text-align: left;
+    }
+}

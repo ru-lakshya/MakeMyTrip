@@ -1,0 +1,105 @@
+{% extends 'travel/base.html' %}
+{% load static %}
+
+{% block title %}Modify Trip #{{ booking.booking_reference }} | MakeMyTrip{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'travel/css/trips.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="trips-container" style="max-width: 640px;">
+
+    <div style="margin-bottom: 20px;">
+        <a href="{% url 'my_trips' %}" class="trip-action-link" style="display: inline-block;">
+            ← Back to My Trips
+        </a>
+    </div>
+
+    <div class="form-card">
+
+        <div style="border-bottom: 1px solid #f0f2f5; padding-bottom: 14px; margin-bottom: 20px;">
+            <span class="service-type-badge">{{ booking.service_type }}</span>
+            <span class="booking-ref" style="margin-left: 8px;">Ref: #{{ booking.booking_reference }}</span>
+            <h2 style="font-size: 20px; margin: 8px 0 4px; color: var(--trip-dark);">{{ booking.title }}</h2>
+            <div style="font-size: 13px; color: var(--trip-muted);">
+                Modify passenger contact information or change your travel date.
+            </div>
+        </div>
+
+        <form method="POST" action="{% url 'edit_trip' booking.id %}">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="travelDate">Travel / Check-in Date</label>
+                <input
+                    type="date"
+                    name="travel_date"
+                    id="travelDate"
+                    class="form-input"
+                    value="{{ booking.travel_date|date:'Y-m-d' }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="passengerName">Primary Passenger / Guest Name</label>
+                <input
+                    type="text"
+                    name="passenger_name"
+                    id="passengerName"
+                    class="form-input"
+                    value="{{ booking.passenger_name }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="passengerPhone">Contact Mobile Number</label>
+                <input
+                    type="tel"
+                    name="passenger_phone"
+                    id="passengerPhone"
+                    class="form-input"
+                    value="{{ booking.passenger_phone }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="passengerEmail">Contact Email Address</label>
+                <input
+                    type="email"
+                    name="passenger_email"
+                    id="passengerEmail"
+                    class="form-input"
+                    value="{{ booking.passenger_email }}"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="specialRequest">Special Requests / Preferences</label>
+                <textarea
+                    name="special_request"
+                    id="specialRequest"
+                    class="form-textarea"
+                >{{ booking.special_request }}</textarea>
+            </div>
+
+            <div class="form-actions-row">
+                <a href="{% url 'my_trips' %}" class="trip-action-link">
+                    Cancel
+                </a>
+                <button type="submit" class="btn-book-explore" style="border: none; cursor: pointer;">
+                    Save Changes
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
