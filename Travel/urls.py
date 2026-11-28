@@ -21,8 +21,8 @@ urlpatterns = [
 
     path('flights/', views.flight_search, name='flights'),
 
-    path('hotels/', views.service_page,
-         {'page_title': 'Hotels'}, name='hotels'),
+    path('hotels/', views.hotels, name='hotels'),
+    path('hotels/results/', views.hotel_results, name='hotel_results'),
 
     path('homestays/', views.coming_soon,
          {'service_key': 'homestays'}, name='homestays'),

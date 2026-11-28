@@ -11,6 +11,40 @@ def get_today_and_tomorrow():
     return today.isoformat(), tomorrow.isoformat()
 
 
+def get_trending_destinations():
+    # trending destinations for the hotels page
+    return [
+        {
+            'name': 'Goa',
+            'tag': 'Beach & Parties',
+            'properties': '4,500+ Properties',
+            'image': 'travel/images/goa.jpg',
+            'avg_price': '₹2,499',
+        },
+        {
+            'name': 'Manali',
+            'tag': 'Mountains & Snow',
+            'properties': '2,800+ Properties',
+            'image': 'travel/images/manali.jpg',
+            'avg_price': '₹1,999',
+        },
+        {
+            'name': 'Kashmir',
+            'tag': 'Paradise & Valleys',
+            'properties': '1,900+ Properties',
+            'image': 'travel/images/kashmir.jpg',
+            'avg_price': '₹3,200',
+        },
+        {
+            'name': 'Kerala',
+            'tag': 'Backwaters & Nature',
+            'properties': '3,100+ Properties',
+            'image': 'travel/images/kerala.jpg',
+            'avg_price': '₹2,799',
+        },
+    ]
+
+
 def get_popular_flight_routes():
     # popular flight routes for the flights page
     return [
@@ -47,6 +81,194 @@ def get_popular_flight_routes():
             'image': 'travel/images/kerala.jpg',
         },
     ]
+
+
+def get_sample_hotels(city):
+    # sample hotel data for a city
+    return [
+        {
+            'id': 1,
+            'name': f'The Grand {city} Resort & Luxury Spa',
+            'stars': 5,
+            'star_label': '5 Star Luxury',
+            'location': f'Prime Beachfront Area, {city}',
+            'distance': '350m from center',
+            'rating': 4.8,
+            'rating_label': 'Excellent',
+            'reviews_count': '2,840',
+            'price': 11500,
+            'original_price': 15000,
+            'taxes': 1380,
+            'image': 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&auto=format&fit=crop&q=80',
+            'amenities': ['Free Breakfast', 'Swimming Pool', 'Spa & Wellness', 'Free WiFi', 'Couple Friendly'],
+            'free_cancellation': True,
+            'room_type': 'Deluxe Ocean View King Suite',
+        },
+        {
+            'id': 2,
+            'name': f'Royal Heritage Palace & Suites {city}',
+            'stars': 4,
+            'star_label': '4 Star Premium',
+            'location': f'Heritage Boulevard, {city}',
+            'distance': '1.2 km from main market',
+            'rating': 4.5,
+            'rating_label': 'Very Good',
+            'reviews_count': '1,620',
+            'price': 5400,
+            'original_price': 7200,
+            'taxes': 650,
+            'image': 'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600&auto=format&fit=crop&q=80',
+            'amenities': ['Free Breakfast', 'Free WiFi', 'Swimming Pool', 'Multi-Cuisine Restaurant'],
+            'free_cancellation': True,
+            'room_type': 'Executive Garden View Room',
+        },
+        {
+            'id': 3,
+            'name': f'Silver Palm Waterfront Boutique Hotel',
+            'stars': 4,
+            'star_label': '4 Star Boutique',
+            'location': f'Scenic Coastal Road, {city}',
+            'distance': '600m from promenade',
+            'rating': 4.6,
+            'rating_label': 'Excellent',
+            'reviews_count': '980',
+            'price': 7800,
+            'original_price': 9900,
+            'taxes': 940,
+            'image': 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&auto=format&fit=crop&q=80',
+            'amenities': ['Free Breakfast', 'Free Cancellation', 'Swimming Pool', 'Couple Friendly', 'Bar & Lounge'],
+            'free_cancellation': True,
+            'room_type': 'Premium Poolside Suite',
+        },
+        {
+            'id': 4,
+            'name': f'Cozy Nest Boutique Suites',
+            'stars': 3,
+            'star_label': '3 Star Comfort',
+            'location': f'Central Tourist Hub, {city}',
+            'distance': '450m from shopping district',
+            'rating': 4.2,
+            'rating_label': 'Very Good',
+            'reviews_count': '750',
+            'price': 3200,
+            'original_price': 4500,
+            'taxes': 380,
+            'image': 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&auto=format&fit=crop&q=80',
+            'amenities': ['Free WiFi', 'Air Conditioning', 'Free Cancellation', 'Couple Friendly'],
+            'free_cancellation': True,
+            'room_type': 'Standard Deluxe Double',
+        },
+        {
+            'id': 5,
+            'name': f'Urban Stay Comfort Inn & Suites',
+            'stars': 3,
+            'star_label': '3 Star Business',
+            'location': f'Commercial Junction, {city}',
+            'distance': '2.5 km from transit station',
+            'rating': 4.0,
+            'rating_label': 'Good',
+            'reviews_count': '1,120',
+            'price': 2400,
+            'original_price': 3400,
+            'taxes': 290,
+            'image': 'https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&auto=format&fit=crop&q=80',
+            'amenities': ['Free WiFi', 'Free Breakfast', '24h Room Service', 'Air Conditioning'],
+            'free_cancellation': False,
+            'room_type': 'Classic Business Twin Room',
+        },
+        {
+            'id': 6,
+            'name': f'Backpackers Haven & Social Hostel',
+            'stars': 2,
+            'star_label': 'Budget Friendly',
+            'location': f'Old Town Lane, {city}',
+            'distance': '800m from historic center',
+            'rating': 3.9,
+            'rating_label': 'Good',
+            'reviews_count': '510',
+            'price': 1350,
+            'original_price': 1900,
+            'taxes': 160,
+            'image': 'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600&auto=format&fit=crop&q=80',
+            'amenities': ['Free WiFi', 'Air Conditioning', 'Cafe & Lounge'],
+            'free_cancellation': True,
+            'room_type': 'Private Bunk / Solo Pod',
+        },
+    ]
+
+
+def check_hotel_price_match(price, selected_ranges):
+    # check if price is inside one of the selected ranges
+    if not selected_ranges:
+        return True
+    for r in selected_ranges:
+        if r == 'budget' and price < 2500:
+            return True
+        if r == 'mid' and 2500 <= price <= 6000:
+            return True
+        if r == 'premium' and 6000 < price <= 10000:
+            return True
+        if r == 'luxury' and price > 10000:
+            return True
+    return False
+
+
+def filter_and_sort_hotels(hotels, selected_prices=None, selected_stars=None,
+                           selected_ratings=None, selected_amenities=None,
+                           sort_by='recommended'):
+    # apply filters and sorting to the hotel list
+    filtered = []
+    for h in hotels:
+        # 1. Price range filter
+        if selected_prices and not check_hotel_price_match(h['price'], selected_prices):
+            continue
+
+        # 2. Star rating filter
+        if selected_stars and str(h['stars']) not in selected_stars:
+            continue
+
+        # 3. User review score filter
+        if selected_ratings:
+            match_rating = False
+            for min_r in selected_ratings:
+                try:
+                    if h['rating'] >= float(min_r):
+                        match_rating = True
+                        break
+                except ValueError:
+                    pass
+            if not match_rating:
+                continue
+
+        # 4. Amenities filter
+        if selected_amenities:
+            hotel_amenities_lower = [a.lower() for a in h.get('amenities', [])]
+            match_all_amenities = True
+            for a in selected_amenities:
+                if a == 'cancellation':
+                    if not h.get('free_cancellation', False):
+                        match_all_amenities = False
+                        break
+                else:
+                    if not any(a.lower() in item for item in hotel_amenities_lower):
+                        match_all_amenities = False
+                        break
+            if not match_all_amenities:
+                continue
+
+        filtered.append(h)
+
+    # Sorting
+    if sort_by == 'price_low':
+        filtered.sort(key=lambda x: x['price'])
+    elif sort_by == 'price_high':
+        filtered.sort(key=lambda x: x['price'], reverse=True)
+    elif sort_by == 'rating_high':
+        filtered.sort(key=lambda x: x['rating'], reverse=True)
+    else:
+        filtered.sort(key=lambda x: x['id'])
+
+    return filtered
 
 
 def get_sample_flights(from_city=None, to_city=None):
@@ -341,6 +563,68 @@ def service_page(request, page_title):
 def offers(request):
     # offers page
     return service_page(request, 'Exclusive Offers')
+
+
+# ---------- hotels ----------
+
+def hotels(request):
+    # hotels search page
+    today, tomorrow = get_today_and_tomorrow()
+    context = {
+        'today': today,
+        'tomorrow': tomorrow,
+        'trending_destinations': get_trending_destinations(),
+    }
+    return render(request, 'travel/hotels.html', context)
+
+
+def hotel_results(request):
+    # hotel results with filters and sorting
+    today, tomorrow = get_today_and_tomorrow()
+
+    # search inputs
+    city = request.GET.get('city', 'Goa').strip() or 'Goa'
+    checkin = request.GET.get('checkin', today)
+    checkout = request.GET.get('checkout', tomorrow)
+    rooms = request.GET.get('rooms', '1')
+    guests = request.GET.get('guests', '2')
+
+    # filters
+    selected_prices = request.GET.getlist('price_category')
+    selected_stars = request.GET.getlist('stars')
+    selected_ratings = request.GET.getlist('rating')
+    selected_amenities = request.GET.getlist('amenity')
+    sort_by = request.GET.get('sort', 'recommended')
+
+    # get hotels and apply filters
+    all_hotels = get_sample_hotels(city)
+    filtered_hotels = filter_and_sort_hotels(
+        hotels=all_hotels,
+        selected_prices=selected_prices,
+        selected_stars=selected_stars,
+        selected_ratings=selected_ratings,
+        selected_amenities=selected_amenities,
+        sort_by=sort_by,
+    )
+
+    # context
+    context = {
+        'city': city,
+        'checkin': checkin,
+        'checkout': checkout,
+        'rooms': rooms,
+        'guests': guests,
+        'hotels': filtered_hotels,
+        'hotel_count': len(filtered_hotels),
+        'selected_prices': selected_prices,
+        'selected_stars': selected_stars,
+        'selected_ratings': selected_ratings,
+        'selected_amenities': selected_amenities,
+        'sort_by': sort_by,
+        'today': today,
+        'tomorrow': tomorrow,
+    }
+    return render(request, 'travel/hotel_results.html', context)
 
 
 # ---------- flights ----------
