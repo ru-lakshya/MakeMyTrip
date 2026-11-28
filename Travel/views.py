@@ -1,5 +1,8 @@
 from datetime import date, timedelta
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth import authenticate, login as django_login, logout as django_logout
+from django.contrib.auth.models import User
+from .models import Booking
 
 
 # ---------- helper functions ----------
@@ -773,6 +776,275 @@ def service_page(request, page_title):
 def offers(request):
     # offers page
     return service_page(request, 'Exclusive Offers')
+
+
+# ---------- login / signup / logout ----------
+
+def ensure_demo_user():
+    # create demo user if it does not exist
+    if not User.objects.filter(username='demo').exists():
+        User.objects.create_user(username='demo', password='demo123', first_name='Demo User')
+
+
+def user_login(request):
+    # login page
+    ensure_demo_user()
+
+    next_url = request.GET.get('next', request.POST.get('next', ''))
+    mode = request.GET.get('mode', 'login')
+    error = None
+    message = None
+
+    if request.GET.get('forgot'):
+        message = 'Password recovery link has been simulated. You can log in using demo / demo123.'
+
+    if request.method == 'POST':
+        username_input = request.POST.get('username', '').strip()
+        password_input = request.POST.get('password', '').strip()
+
+        if not username_input or not password_input:
+            error = 'Please enter both username/email and password.'
+        else:
+            # try username first
+            user = authenticate(request, username=username_input, password=password_input)
+            if user is None:
+                # then try email
+                matching_user = User.objects.filter(email__iexact=username_input).first()
+                if matching_user:
+                    user = authenticate(request, username=matching_user.username, password=password_input)
+
+            if user is not None:
+                django_login(request, user)
+                return redirect(next_url if next_url else 'home')
+            else:
+                error = 'Invalid credentials. Please verify your username and password.'
+
+        return render(request, 'travel/login.html', {
+            'mode': 'login',
+            'username': username_input,
+            'error': error,
+            'message': message,
+            'next_url': next_url,
+        })
+
+    return render(request, 'travel/login.html', {
+        'mode': mode,
+        'error': error,
+        'message': message,
+        'next_url': next_url,
+    })
+
+
+def user_signup(request):
+    # signup page
+    next_url = request.GET.get('next', request.POST.get('next', ''))
+    error = None
+
+    if request.method == 'POST':
+        full_name = request.POST.get('full_name', '').strip()
+        username = request.POST.get('username', '').strip()
+        password = request.POST.get('password', '').strip()
+        confirm_password = request.POST.get('confirm_password', '').strip()
+
+        if not username or not password:
+            error = 'Please fill out all required fields.'
+        elif len(password) < 6:
+            error = 'Password must be at least 6 characters long.'
+        elif password != confirm_password:
+            error = 'Passwords do not match. Please re-enter.'
+        elif User.objects.filter(username__iexact=username).exists():
+            error = f'Username "{username}" is already taken. Please choose another.'
+        else:
+            # Create user
+            first_name = full_name.split()[0] if full_name else username
+            user = User.objects.create_user(
+                username=username,
+                password=password,
+                first_name=first_name,
+            )
+            django_login(request, user)
+            return redirect(next_url if next_url else 'home')
+
+        return render(request, 'travel/login.html', {
+            'mode': 'signup',
+            'full_name': full_name,
+            'username': username,
+            'error': error,
+            'next_url': next_url,
+        })
+
+    return render(request, 'travel/login.html', {
+        'mode': 'signup',
+        'next_url': next_url,
+    })
+
+
+def user_logout(request):
+    # logout and go back to home
+    django_logout(request)
+    return redirect('home')
+
+
+# ---------- bookings / my trips ----------
+
+def get_current_or_demo_user(request):
+    # logged in user, or demo user if not logged in
+    if request.user.is_authenticated:
+        return request.user
+    ensure_demo_user()
+    return User.objects.get(username='demo')
+
+
+def seed_sample_bookings_if_empty(user):
+    # add two sample bookings for a new user
+    if not Booking.objects.filter(user=user).exists():
+        today, tomorrow = get_today_and_tomorrow()
+        Booking.objects.create(
+            user=user,
+            service_type='flight',
+            title='IndiGo 6E-2134 (New Delhi → Mumbai)',
+            travel_date=date.today() + timedelta(days=5),
+            passenger_name=user.get_full_name() or user.username.capitalize(),
+            passenger_email=user.email or 'demo@makemytrip.com',
+            passenger_phone='+91 98765 43210',
+            special_request='Window seat requested',
+            total_price=4500,
+            status='confirmed',
+        )
+        Booking.objects.create(
+            user=user,
+            service_type='hotel',
+            title='The Grand Goa Resort & Luxury Spa',
+            travel_date=date.today() + timedelta(days=12),
+            passenger_name=user.get_full_name() or user.username.capitalize(),
+            passenger_email=user.email or 'demo@makemytrip.com',
+            passenger_phone='+91 98765 43210',
+            special_request='Late check-in around 6:00 PM',
+            total_price=11500,
+            status='confirmed',
+        )
+
+
+def my_trips(request):
+    # list bookings of the user, can filter by type
+    current_user = get_current_or_demo_user(request)
+    seed_sample_bookings_if_empty(current_user)
+
+    service_filter = request.GET.get('type', 'all').strip().lower()
+    bookings = Booking.objects.filter(user=current_user)
+
+    if service_filter and service_filter != 'all':
+        bookings = bookings.filter(service_type=service_filter)
+
+    # counts for the tabs
+    all_count = Booking.objects.filter(user=current_user).count()
+    flight_count = Booking.objects.filter(user=current_user, service_type='flight').count()
+    hotel_count = Booking.objects.filter(user=current_user, service_type='hotel').count()
+    holiday_count = Booking.objects.filter(user=current_user, service_type='holiday').count()
+    train_count = Booking.objects.filter(user=current_user, service_type='train').count()
+
+    context = {
+        'bookings': bookings,
+        'current_type': service_filter,
+        'all_count': all_count,
+        'flight_count': flight_count,
+        'hotel_count': hotel_count,
+        'holiday_count': holiday_count,
+        'train_count': train_count,
+        'booked_success': request.GET.get('booked'),
+        'updated_success': request.GET.get('updated'),
+        'cancelled_success': request.GET.get('cancelled'),
+        'current_user': current_user,
+    }
+    return render(request, 'travel/my_trips.html', context)
+
+
+def book_service(request):
+    # booking form, saves the booking on submit
+    current_user = get_current_or_demo_user(request)
+    today, tomorrow = get_today_and_tomorrow()
+
+    if request.method == 'POST':
+        service_type = request.POST.get('service_type', 'hotel').strip()
+        title = request.POST.get('title', 'Trip Booking').strip()
+        travel_date_str = request.POST.get('travel_date', today).strip()
+        passenger_name = request.POST.get('passenger_name', '').strip()
+        passenger_email = request.POST.get('passenger_email', '').strip()
+        passenger_phone = request.POST.get('passenger_phone', '').strip()
+        special_request = request.POST.get('special_request', '').strip()
+        price_val = request.POST.get('price', '0').replace('₹', '').replace(',', '').strip()
+
+        try:
+            total_price = int(price_val)
+        except ValueError:
+            total_price = 0
+
+        # Save to database
+        Booking.objects.create(
+            user=current_user,
+            service_type=service_type,
+            title=title,
+            travel_date=travel_date_str,
+            passenger_name=passenger_name or current_user.username,
+            passenger_email=passenger_email or current_user.email,
+            passenger_phone=passenger_phone,
+            special_request=special_request,
+            total_price=total_price,
+            status='confirmed',
+        )
+        return redirect('/my-trips/?booked=1')
+
+    # prefill form from url params
+    service_type = request.GET.get('service_type', 'hotel')
+    title = request.GET.get('title', 'Selected Travel Service')
+    price = request.GET.get('price', '3,500')
+    travel_date = request.GET.get('date', tomorrow)
+
+    context = {
+        'service_type': service_type,
+        'title': title,
+        'price': price,
+        'travel_date': travel_date,
+        'default_name': current_user.get_full_name() or current_user.username.capitalize(),
+        'default_email': current_user.email,
+    }
+    return render(request, 'travel/book_service.html', context)
+
+
+def edit_trip(request, booking_id):
+    # edit a booking
+    current_user = get_current_or_demo_user(request)
+    booking = get_object_or_404(Booking, id=booking_id, user=current_user)
+
+    if request.method == 'POST':
+        booking.passenger_name = request.POST.get('passenger_name', booking.passenger_name).strip()
+        booking.passenger_phone = request.POST.get('passenger_phone', booking.passenger_phone).strip()
+        booking.passenger_email = request.POST.get('passenger_email', booking.passenger_email).strip()
+        new_date = request.POST.get('travel_date', '').strip()
+        if new_date:
+            booking.travel_date = new_date
+        booking.special_request = request.POST.get('special_request', '').strip()
+        booking.save()
+        return redirect('/my-trips/?updated=1')
+
+    return render(request, 'travel/edit_trip.html', {'booking': booking})
+
+
+def cancel_trip(request, booking_id):
+    # cancel or delete a booking
+    current_user = get_current_or_demo_user(request)
+    booking = get_object_or_404(Booking, id=booking_id, user=current_user)
+
+    if request.method == 'POST':
+        action = request.POST.get('action', 'cancel')
+        if action == 'delete':
+            booking.delete()
+        else:
+            booking.status = 'cancelled'
+            booking.save()
+        return redirect('/my-trips/?cancelled=1')
+
+    return render(request, 'travel/cancel_trip.html', {'booking': booking})
 
 
 # ---------- hotels ----------

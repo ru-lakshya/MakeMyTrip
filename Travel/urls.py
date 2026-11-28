@@ -7,17 +7,14 @@ urlpatterns = [
 
     path('offers/', views.offers, name='offers'),
 
-    path('my-trips/', views.service_page,
-         {'page_title': 'My Trips'}, name='my_trips'),
-    path('book/', views.service_page,
-         {'page_title': 'Booking'}, name='book_service'),
+    path('my-trips/', views.my_trips, name='my_trips'),
+    path('my-trips/<int:booking_id>/edit/', views.edit_trip, name='edit_trip'),
+    path('my-trips/<int:booking_id>/cancel/', views.cancel_trip, name='cancel_trip'),
+    path('book/', views.book_service, name='book_service'),
 
-    path('login/', views.service_page,
-         {'page_title': 'Login'}, name='login'),
-    path('signup/', views.service_page,
-         {'page_title': 'Sign Up'}, name='signup'),
-    path('logout/', views.service_page,
-         {'page_title': 'Logout'}, name='logout'),
+    path('login/', views.user_login, name='login'),
+    path('signup/', views.user_signup, name='signup'),
+    path('logout/', views.user_logout, name='logout'),
 
     path('flights/', views.flight_search, name='flights'),
 
