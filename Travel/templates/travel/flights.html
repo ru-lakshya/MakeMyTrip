@@ -1,0 +1,274 @@
+{% extends 'travel/base.html' %}
+{% load static %}
+
+{% block title %}Flights from {{ from_city }} to {{ to_city }} | MakeMyTrip{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'travel/css/flights.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="flight-results-container">
+
+    <!-- SEARCH SUMMARY BAR -->
+    <div class="search-summary-card">
+
+        <div class="search-cities">
+            <div>
+                <h3>{{ from_city }}</h3>
+                <span>Departure city</span>
+            </div>
+
+            <span class="flight-arrow">→</span>
+
+            <div>
+                <h3>{{ to_city }}</h3>
+                <span>Destination</span>
+            </div>
+        </div>
+
+        <div>
+            <strong>Departure:</strong>
+            {{ departure|default:"Not selected" }}
+        </div>
+
+        {% if trip_type == 'round_trip' %}
+        <div>
+            <strong>Return:</strong>
+            {{ return_date|default:"Not selected" }}
+        </div>
+        {% endif %}
+
+        <div>
+            <strong>Travellers:</strong>
+            {{ travellers|default:"1" }}
+        </div>
+
+        <a href="{% url 'flights' %}" class="search-edit-btn" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
+            Modify Search
+        </a>
+
+    </div>
+
+
+    <!-- RESULTS AND FILTERS -->
+    <div class="results-layout">
+
+        <!-- FILTER SIDEBAR -->
+        <aside class="filter-panel">
+
+            <form method="GET" action="{% url 'flight_results' %}" id="flightFilterForm">
+
+                <!-- PRESERVE SEARCH PARAMETERS -->
+                <input type="hidden" name="from" value="{{ from_city }}">
+                <input type="hidden" name="to" value="{{ to_city }}">
+                <input type="hidden" name="departure" value="{{ departure }}">
+                <input type="hidden" name="return_date" value="{{ return_date }}">
+                <input type="hidden" name="travellers" value="{{ travellers }}">
+                <input type="hidden" name="trip_type" value="{{ trip_type }}">
+                <input type="hidden" name="sort" value="{{ sort_by }}">
+
+                <h3>Filters</h3>
+
+                <div style="margin-bottom: 14px;">
+                    <a href="{% url 'flight_results' %}?from={{ from_city }}&to={{ to_city }}&departure={{ departure }}&return_date={{ return_date }}&travellers={{ travellers }}&trip_type={{ trip_type }}" class="clear-filters" style="display: block; text-align: center; text-decoration: none;">
+                        Clear All Filters
+                    </a>
+                </div>
+
+                <div style="margin-bottom: 16px;">
+                    <button type="submit" class="minimal-search-btn" style="width: 100%; height: 38px; font-size: 13px;">
+                        Apply Filters
+                    </button>
+                </div>
+
+                <!-- STOPS -->
+                <div class="filter-group">
+                    <h4>Stops</h4>
+
+                    <label>
+                        <input type="checkbox"
+                               name="stops"
+                               value="0"
+                               {% if '0' in selected_stops %}checked{% endif %}>
+                        Non Stop
+                    </label>
+
+                    <label>
+                        <input type="checkbox"
+                               name="stops"
+                               value="1"
+                               {% if '1' in selected_stops %}checked{% endif %}>
+                        1 Stop
+                    </label>
+
+                    <label>
+                        <input type="checkbox"
+                               name="stops"
+                               value="2"
+                               {% if '2' in selected_stops %}checked{% endif %}>
+                        2+ Stops
+                    </label>
+                </div>
+
+
+                <!-- DEPARTURE TIME -->
+                <div class="filter-group">
+                    <h4>Departure Time</h4>
+
+                    <label>
+                        <input type="checkbox"
+                               name="time"
+                               value="early"
+                               {% if 'early' in selected_times %}checked{% endif %}>
+                        Early Morning (00:00 - 05:59)
+                    </label>
+
+                    <label>
+                        <input type="checkbox"
+                               name="time"
+                               value="morning"
+                               {% if 'morning' in selected_times %}checked{% endif %}>
+                        Morning (06:00 - 11:59)
+                    </label>
+
+                    <label>
+                        <input type="checkbox"
+                               name="time"
+                               value="afternoon"
+                               {% if 'afternoon' in selected_times %}checked{% endif %}>
+                        Afternoon (12:00 - 17:59)
+                    </label>
+
+                    <label>
+                        <input type="checkbox"
+                               name="time"
+                               value="evening"
+                               {% if 'evening' in selected_times %}checked{% endif %}>
+                        Evening (18:00 - 23:59)
+                    </label>
+                </div>
+
+
+                <!-- AIRLINES -->
+                <div class="filter-group">
+                    <h4>Airlines</h4>
+
+                    <label>
+                        <input type="checkbox"
+                               name="airline"
+                               value="indigo"
+                               {% if 'indigo' in selected_airlines %}checked{% endif %}>
+                        IndiGo
+                    </label>
+
+                    <label>
+                        <input type="checkbox"
+                               name="airline"
+                               value="air-india"
+                               {% if 'air-india' in selected_airlines %}checked{% endif %}>
+                        Air India
+                    </label>
+
+                    <label>
+                        <input type="checkbox"
+                               name="airline"
+                               value="akasa-air"
+                               {% if 'akasa-air' in selected_airlines %}checked{% endif %}>
+                        Akasa Air
+                    </label>
+
+                    <label>
+                        <input type="checkbox"
+                               name="airline"
+                               value="spicejet"
+                               {% if 'spicejet' in selected_airlines %}checked{% endif %}>
+                        SpiceJet
+                    </label>
+                </div>
+
+            </form>
+
+        </aside>
+
+
+        <!-- FLIGHT LIST -->
+        <main class="results-panel">
+
+            <div class="results-header">
+                <h2>Flights from {{ from_city }} to {{ to_city }}</h2>
+
+                <!-- SORT CONTROLS -->
+                <form method="GET" action="{% url 'flight_results' %}" class="sort-box" style="display: flex; align-items: center; gap: 8px;">
+                    <input type="hidden" name="from" value="{{ from_city }}">
+                    <input type="hidden" name="to" value="{{ to_city }}">
+                    <input type="hidden" name="departure" value="{{ departure }}">
+                    <input type="hidden" name="return_date" value="{{ return_date }}">
+                    <input type="hidden" name="travellers" value="{{ travellers }}">
+                    <input type="hidden" name="trip_type" value="{{ trip_type }}">
+                    {% for s in selected_stops %}<input type="hidden" name="stops" value="{{ s }}">{% endfor %}
+                    {% for t in selected_times %}<input type="hidden" name="time" value="{{ t }}">{% endfor %}
+                    {% for a in selected_airlines %}<input type="hidden" name="airline" value="{{ a }}">{% endfor %}
+
+                    <label for="sortFlights" style="font-size: 13px; color: #555;">Sort by:</label>
+                    <select id="sortFlights" name="sort" class="sort-select">
+                        <option value="recommended" {% if sort_by == 'recommended' %}selected{% endif %}>Recommended</option>
+                        <option value="cheapest" {% if sort_by == 'cheapest' %}selected{% endif %}>Cheapest First</option>
+                        <option value="fastest" {% if sort_by == 'fastest' %}selected{% endif %}>Fastest First</option>
+                    </select>
+                    <button type="submit" class="tag-link" style="padding: 4px 10px; cursor: pointer; border: 1px solid #d0d7de; background: #fff;">Sort</button>
+                </form>
+            </div>
+
+            <div class="results-count" id="resultsCount">
+                Showing {{ flight_count }} flight(s)
+            </div>
+
+            <!-- FLIGHT CARDS -->
+            {% for fl in flights %}
+            <div class="flight-card">
+
+                <div>
+                    <div class="airline-name">{{ fl.airline }}</div>
+                    <div class="airline-code">{{ fl.flight_code }}</div>
+                </div>
+
+                <div>
+                    <div class="flight-time">{{ fl.departure_time }}</div>
+                    <div class="flight-detail">{{ fl.from_city }}</div>
+                </div>
+
+                <div>
+                    <div class="flight-time">{{ fl.arrival_time }}</div>
+                    <div class="flight-detail">{{ fl.to_city }}</div>
+                    <div class="flight-detail">{{ fl.duration }} · {{ fl.stops_label }}</div>
+                </div>
+
+                <div>
+                    <div class="flight-price">₹{{ fl.price_formatted }}</div>
+                    <a href="{% url 'book_service' %}?service_type=flight&title={{ fl.airline }}+{{ fl.flight_code }}+({{ fl.from_city }}+→+{{ fl.to_city }})&price={{ fl.price }}&date={{ departure|default:today }}" class="book-btn">Book Now</a>
+                </div>
+
+            </div>
+            {% empty %}
+            <!-- NO FLIGHTS MESSAGE -->
+            <div class="no-flights" style="display: block;">
+                <h3>No Flights Found!</h3>
+                <p>
+                    Sorry, no flights match your selected filters.
+                    Try changing your filters.
+                </p>
+                <a href="{% url 'flight_results' %}?from={{ from_city }}&to={{ to_city }}&departure={{ departure }}&return_date={{ return_date }}&travellers={{ travellers }}&trip_type={{ trip_type }}" id="resetFilters" style="display: inline-block; text-decoration: none; line-height: 38px;">
+                    Reset All Filters
+                </a>
+            </div>
+            {% endfor %}
+
+        </main>
+
+    </div>
+
+</div>
+
+{% endblock %}
