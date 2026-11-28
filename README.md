@@ -4,7 +4,7 @@ Travel booking website made with Django for our college project.
 
 ## Team
 - ru-lakshya - project setup, base layout, navbar, footer, home page
-- ykxx - flights, coming soon pages, offers
+- ykxx9 - flights, coming soon pages, offers
 - MokshAj83 - hotels
 - flawlessyash - holidays and trains
 - kaushikvasu06-web - login/signup, bookings and my trips
