@@ -1,0 +1,189 @@
+{% extends 'travel/base.html' %}
+{% load static %}
+
+{% block title %}
+    {% if mode == 'signup' %}Create Account | MakeMyTrip{% else %}Login | MakeMyTrip{% endif %}
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'travel/css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="auth-wrapper">
+
+    <!-- TOP NAV BACK LINK -->
+    <div class="auth-top-nav">
+        <a href="{% url 'home' %}" class="back-link">
+            ← Back to Home
+        </a>
+    </div>
+
+    <!-- MAIN AUTH CARD -->
+    <div class="auth-card">
+
+        <!-- CARD HEADER -->
+        <div class="auth-card-header">
+            {% if mode == 'signup' %}
+            <h1>Create your account</h1>
+            <p>Sign up to manage your bookings and unlock exclusive member rates</p>
+            {% else %}
+            <h1>Welcome back</h1>
+            <p>Log in to access your bookings, saved trips, and special discounts</p>
+            {% endif %}
+        </div>
+
+        <!-- AUTH TABS -->
+        <div class="auth-tabs">
+            <a href="{% url 'login' %}?mode=login{% if next_url %}&next={{ next_url }}{% endif %}" class="auth-tab {% if mode != 'signup' %}active{% endif %}">
+                Log In
+            </a>
+            <a href="{% url 'login' %}?mode=signup{% if next_url %}&next={{ next_url }}{% endif %}" class="auth-tab {% if mode == 'signup' %}active{% endif %}">
+                Create Account
+            </a>
+        </div>
+
+        <!-- CARD BODY -->
+        <div class="auth-body">
+
+            <!-- ERROR ALERT -->
+            {% if error %}
+            <div class="auth-alert error">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <!-- SUCCESS MESSAGE -->
+            {% if message %}
+            <div class="auth-alert success">
+                {{ message }}
+            </div>
+            {% endif %}
+
+            {% if mode == 'signup' %}
+            <!-- ================= SIGN UP FORM ================= -->
+            <form method="POST" action="{% url 'signup' %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next_url }}">
+
+                <div class="auth-form-group">
+                    <label for="fullName">Full Name</label>
+                    <input
+                        type="text"
+                        name="full_name"
+                        id="fullName"
+                        class="auth-input"
+                        placeholder="e.g. Rahul Sharma"
+                        value="{{ full_name }}"
+                        required
+                    >
+                </div>
+
+                <div class="auth-form-group">
+                    <label for="signupUsername">Username or Email</label>
+                    <input
+                        type="text"
+                        name="username"
+                        id="signupUsername"
+                        class="auth-input"
+                        placeholder="Choose a username or email"
+                        value="{{ username }}"
+                        required
+                    >
+                </div>
+
+                <div class="auth-form-group">
+                    <label for="signupPassword">Password</label>
+                    <input
+                        type="password"
+                        name="password"
+                        id="signupPassword"
+                        class="auth-input"
+                        placeholder="At least 6 characters"
+                        required
+                    >
+                </div>
+
+                <div class="auth-form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input
+                        type="password"
+                        name="confirm_password"
+                        id="confirmPassword"
+                        class="auth-input"
+                        placeholder="Re-enter password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="auth-submit-btn" style="margin-top: 10px;">
+                    Create Account
+                </button>
+            </form>
+
+            {% else %}
+            <!-- ================= LOG IN FORM ================= -->
+            <form method="POST" action="{% url 'login' %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next_url }}">
+
+                <div class="auth-form-group">
+                    <label for="loginUsername">Username or Email</label>
+                    <input
+                        type="text"
+                        name="username"
+                        id="loginUsername"
+                        class="auth-input"
+                        placeholder="Enter your username or email"
+                        value="{{ username }}"
+                        required
+                    >
+                </div>
+
+                <div class="auth-form-group">
+                    <label for="loginPassword">Password</label>
+                    <input
+                        type="password"
+                        name="password"
+                        id="loginPassword"
+                        class="auth-input"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <div class="auth-actions-row">
+                    <label class="auth-remember">
+                        <input type="checkbox" name="remember" checked>
+                        <span>Remember me</span>
+                    </label>
+                    <a href="{% url 'login' %}?forgot=1" class="auth-forgot">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="auth-submit-btn">
+                    Log In
+                </button>
+            </form>
+
+            <!-- QUICK DEMO LOGIN HINT -->
+            <div class="demo-hint-box">
+                <strong>Quick Demo Access:</strong><br>
+                You can log in with <strong>demo</strong> / <strong>demo123</strong>, or switch to the <em>Create Account</em> tab to register any new account.
+            </div>
+
+            {% endif %}
+
+            <!-- TERMS NOTE -->
+            <div class="auth-terms-note">
+                By continuing, you agree to MakeMyTrip's
+                <a href="#">Terms of Service</a> &amp; <a href="#">Privacy Policy</a>.
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
