@@ -5,8 +5,7 @@ from . import views
 urlpatterns = [
     path('', views.home, name='home'),
 
-    path('offers/', views.service_page,
-         {'page_title': 'Exclusive Offers'}, name='offers'),
+    path('offers/', views.offers, name='offers'),
 
     path('my-trips/', views.service_page,
          {'page_title': 'My Trips'}, name='my_trips'),
@@ -20,14 +19,13 @@ urlpatterns = [
     path('logout/', views.service_page,
          {'page_title': 'Logout'}, name='logout'),
 
-    path('flights/', views.service_page,
-         {'page_title': 'Flights'}, name='flights'),
+    path('flights/', views.flight_search, name='flights'),
 
     path('hotels/', views.service_page,
          {'page_title': 'Hotels'}, name='hotels'),
 
-    path('homestays/', views.service_page,
-         {'page_title': 'Villas & Homestays'}, name='homestays'),
+    path('homestays/', views.coming_soon,
+         {'service_key': 'homestays'}, name='homestays'),
 
     path('holidays/', views.service_page,
          {'page_title': 'Holiday Packages'}, name='holidays'),
@@ -35,24 +33,24 @@ urlpatterns = [
     path('trains/', views.service_page,
          {'page_title': 'Trains'}, name='trains'),
 
-    path('buses/', views.service_page,
-         {'page_title': 'Buses'}, name='buses'),
+    path('buses/', views.coming_soon,
+         {'service_key': 'buses'}, name='buses'),
 
-    path('cabs/', views.service_page,
-         {'page_title': 'Cabs'}, name='cabs'),
+    path('cabs/', views.coming_soon,
+         {'service_key': 'cabs'}, name='cabs'),
 
-    path('tours/', views.service_page,
-         {'page_title': 'Tours & Attractions'}, name='tours'),
+    path('tours/', views.coming_soon,
+         {'service_key': 'tours'}, name='tours'),
 
-    path('visa/', views.service_page,
-         {'page_title': 'Visa'}, name='visa'),
+    path('visa/', views.coming_soon,
+         {'service_key': 'visa'}, name='visa'),
 
-    path('forex/', views.service_page,
-         {'page_title': 'Forex'}, name='forex'),
+    path('forex/', views.coming_soon,
+         {'service_key': 'forex'}, name='forex'),
 
-    path('insurance/', views.service_page,
-         {'page_title': 'Travel Insurance'}, name='insurance'),
+    path('insurance/', views.coming_soon,
+         {'service_key': 'insurance'}, name='insurance'),
 
-    path('flights/results/', views.service_page,
-         {'page_title': 'Flights'}, name='flight_results'),
+    path('flights/results/', views.flight_results,
+         name='flight_results'),
 ]
